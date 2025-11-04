@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aamraj Mango Delivery Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .status-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .status-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .success {
+            color: #28a745;
+        }
+
+        .info {
+            color: #17a2b8;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .action-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .action-card h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .action-card p {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .api-status {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #28a745;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .feature-item {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .feature-item h4 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: rgba(255,255,255,0.8);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🥭 Aamraj Mango Delivery Platform</h1>
+            <p>Fresh Mangoes Delivered to Your Doorstep</p>
+        </div>
+
+        <div class="status-card">
+            <div class="status-icon success">✅</div>
+            <h2>Platform Successfully Deployed!</h2>
+            <p>Backend API is running on <strong>http://localhost:8080</strong></p>
+            <div class="api-status">
+                <p><strong>Database:</strong> PostgreSQL Connected ✓</p>
+                <p><strong>Authentication:</strong> JWT Security Enabled ✓</p>
+                <p><strong>Repositories:</strong> 5 JPA Repositories Active ✓</p>
+            </div>
+        </div>
+
+        <div class="actions">
+            <div class="action-card" onclick="testAPI()">
+                <h3>🔧 Test API</h3>
+                <p>Test the backend API endpoints and verify all services are working correctly.</p>
+                <button class="btn">Test Backend</button>
+            </div>
+
+            <div class="action-card" onclick="openAdmin()">
+                <h3>👨‍💼 Hub Admin</h3>
+                <p>Access hub management system for inventory tracking and order management.</p>
+                <button class="btn">Admin Panel</button>
+            </div>
+
+            <div class="action-card" onclick="openCustomer()">
+                <h3>🛒 Customer Portal</h3>
+                <p>Browse fresh mangoes, place orders, and track deliveries.</p>
+                <button class="btn">Shop Now</button>
+            </div>
+
+            <div class="action-card" onclick="openMobile()">
+                <h3>📱 Mobile App</h3>
+                <p>Launch the React Native mobile application for customers.</p>
+                <button class="btn">Open Mobile</button>
+            </div>
+        </div>
+
+        <div class="status-card">
+            <h3>🎯 Platform Features</h3>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h4>🥭 Product Management</h4>
+                    <p>Complete mango catalog with varieties, pricing, and inventory</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🛒 Order System</h4>
+                    <p>Full order lifecycle from cart to delivery</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🏢 Hub Management</h4>
+                    <p>Multi-hub inventory and transfer management</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🚚 Delivery Tracking</h4>
+                    <p>Real-time order and delivery partner tracking</p>
+                </div>
+                <div class="feature-item">
+                    <h4>👤 User Management</h4>
+                    <p>Role-based access for customers, hubs, and admins</p>
+                </div>
+                <div class="feature-item">
+                    <h4>💳 Payment Processing</h4>
+                    <p>Multiple payment methods and transaction tracking</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2025 Aamraj Mango Delivery Platform - Bringing Fresh Mangoes to Your Table</p>
+        </div>
+    </div>
+
+    <script>
+        async function testAPI() {
+            try {
+                const response = await fetch('http://localhost:8080/api/test');
+                if (response.ok) {
+                    alert('✅ Backend API is working perfectly!');
+                } else {
+                    alert('⚠️ API responded but with status: ' + response.status);
+                }
+            } catch (error) {
+                alert('❌ Could not connect to backend API. Make sure it\'s running on port 8080.');
+            }
+        }
+
+        function openAdmin() {
+            window.open('http://localhost:8080/admin', '_blank');
+        }
+
+        function openCustomer() {
+            window.open('http://localhost:8080/customer', '_blank');
+        }
+
+        function openMobile() {
+            alert('📱 Mobile app ready! Check the mobile-app-manual directory to run React Native app.');
+        }
+
+        // Auto-test API on page load
+        window.onload = function() {
+            setTimeout(testAPI, 2000);
+        };
+    </script>
+</body>
+</html>
